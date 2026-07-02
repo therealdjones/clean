@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>PVZ Stable</title>
+<style>
+body{margin:0;background:#2e8b57;}
+canvas{display:block;margin:auto;background:#3cb371;}
+</style>
+</head>
+<body>
+
+<canvas id="c" width="900" height="500"></canvas>
+
+<script>
+const c=document.getElementById("c");
+const ctx=c.getContext("2d");
+
+let z={x:800,y:200};
+let p={x:200,y:200};
+
+function loop(){
+ctx.clearRect(0,0,900,500);
+
+// plant
+ctx.fillStyle="green";
+ctx.fillRect(p.x,p.y,40,40);
+
+// zombie
+ctx.fillStyle="black";
+ctx.fillRect(z.x,z.y,40,60);
+
+z.x-=0.3;
+
+requestAnimationFrame(loop);
+}
+loop();
+</script>
+
+</body>
+</html>
